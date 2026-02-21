@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny - Your Daily Companion</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Banners -->
+    <div id="error-display"></div>
+    <div id="emergency-banner"></div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="sun-icon">&#x2600;</div>
+        <h1>Sunny</h1>
+    </header>
+
+    <!-- ===== SETUP VIEW ===== -->
+    <div id="setup-view" class="view active">
+        <div class="setup-card">
+            <h2>Hello there!</h2>
+            <p class="subtitle">I'm Sunny, your daily companion. Let's get to know each other.</p>
+
+            <div class="form-group">
+                <label for="user-name">What should I call you?</label>
+                <input type="text" id="user-name" placeholder="Your name" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="medications">Any daily medications? (optional)</label>
+                <input type="text" id="medications" placeholder="e.g. aspirin, metformin">
+                <div class="hint">Separate with commas. I'll gently remind you.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="caregiver-name">Family member or caregiver name (optional)</label>
+                <input type="text" id="caregiver-name" placeholder="e.g. Sarah (daughter)">
+                <div class="hint">I'll include them in your daily wellness report.</div>
+            </div>
+
+            <button id="start-btn" class="btn btn-primary" style="width: 100%; margin-top: 12px;">
+                Talk to Sunny
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== COMPANION VIEW ===== -->
+    <div id="companion-view" class="view">
+        <div class="companion-card">
+            <!-- Sunny avatar -->
+            <div id="sunny-avatar">&#x2600;</div>
+            <div class="companion-name">Sunny</div>
+            <div class="companion-status">
+                Chatting with <span id="display-name">you</span>
+            </div>
+
+            <!-- Talk button -->
+            <button id="talk-btn">
+                <span class="mic-icon">&#x1F3A4;</span>
+                <span class="talk-label">Tap to Talk</span>
+            </button>
+
+            <!-- Session timer -->
+            <div class="session-timer-display">
+                Session: <span id="session-timer">00:00</span>
+            </div>
+
+            <!-- Wellness strip -->
+            <div class="wellness-strip">
+                <div class="wellness-item">
+                    <div class="w-label">Mood</div>
+                    <div class="w-value" id="current-mood">&#x1F60A;</div>
+                </div>
+                <div class="wellness-item">
+                    <div class="w-label">Duration</div>
+                    <div class="w-value" id="session-duration">0 min</div>
+                </div>
+            </div>
+
+            <!-- End button -->
+            <button id="end-btn" class="btn btn-secondary" style="width: 100%;">
+                Say Goodbye
+            </button>
+
+            <!-- Alerts -->
+            <div id="alerts-container"></div>
+        </div>
+    </div>
+
+    <!-- ===== SUMMARY VIEW ===== -->
+    <div id="summary-view" class="view">
+        <div id="summary-container"></div>
+        <div style="text-align: center; margin-top: 24px;">
+            <button id="new-session-btn" class="btn btn-primary">Talk to Sunny Again</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/audio-capture.js"></script>
+    <script src="/static/js/audio-player.js"></script>
+    <script src="/static/js/wellness-view.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
